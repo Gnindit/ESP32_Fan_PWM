@@ -1,0 +1,6 @@
+wifi_secrets.h
+.pio/
+.theia/
+.vscode/
+*.bin
+*.elf
