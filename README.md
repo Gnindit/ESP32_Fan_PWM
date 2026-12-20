@@ -9,7 +9,7 @@ Control both fan outputs from a local webpage or MQTT, and install newer firmwar
 3. Run `pio run -e esp32dev`. Install this local build once using USB after confirming the board and port. It saves the local Wi-Fi and MQTT configuration in NVS so later public releases can reuse it without embedding your credentials.
 4. Open the serial monitor at 115200 baud. Visit the printed device IP, or `http://esp32-fan.local/` if your network supports mDNS.
 
-Fan speed uses a 0–100% slider and **Apply speed**. Both outputs receive the same command. The command starts at 0% after every restart and is not saved. A Wi-Fi outage keeps the last command active while reconnecting. The page shows commanded PWM, not measured RPM; whether 0% stops the fan depends on the fan.
+Fan speed uses a 0–100% slider and **Apply speed**. Both outputs receive the same command. Commands from the webpage and MQTT are saved in NVS and restored at startup, including after firmware updates, before Wi-Fi connects. Unchanged commands do not rewrite flash. A fresh device starts at 0%; a full flash erase also clears the saved speed. A Wi-Fi outage keeps the last command active while reconnecting. The page shows commanded PWM, not measured RPM; whether 0% stops the fan depends on the fan.
 
 There is no webpage or firmware-upload password, as requested for the home LAN. No access point is created. A per-boot request token is included automatically by the update page to reject requests from unrelated websites; it requires no login.
 
@@ -26,7 +26,7 @@ To change saved Wi-Fi/MQTT configuration, edit the local header and install a ne
 1. Open **Update firmware from GitHub** on the fan-control page.
 2. Press **Check GitHub**. The page shows the installed version and the latest stable release.
 3. If newer firmware is available, press **Install v…**. The ESP32 downloads the matching application itself and reports progress. It does not update automatically.
-4. After the success message, wait a few seconds and return to fan control. The fans reset to 0% after reboot.
+4. After the success message, wait a few seconds and return to fan control. The fans restore their saved setting after reboot.
 
 The ESP32 needs Internet access, working DNS, and NTP time synchronization for certificate-verified HTTPS. The updater accepts only a newer stable `vMAJOR.MINOR.PATCH` (or `MAJOR.MINOR.PATCH`) release, not drafts or prereleases. Missing release assets produce an explanation while the build workflow runs. The repository currently needs its first published firmware release before this can be tested end to end.
 

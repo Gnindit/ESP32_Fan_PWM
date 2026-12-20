@@ -26,7 +26,7 @@ button:disabled{opacity:.5;cursor:wait}#status{min-height:3em;font-size:.9rem}
 <button id="apply" disabled>Apply speed</button>
 </form>
 <p id="status" role="status" aria-live="polite">Connecting to controller…</p>
-<p>0% is minimum PWM; whether the fan stops depends on the fan. Settings reset to 0% after restart.</p>
+<p>0% is minimum PWM; whether the fan stops depends on the fan. The last fan setting is saved and restored after restart.</p>
 <p><a href="/update" style="color:#69d9b4">Update firmware from GitHub</a></p>
 </main>
 <script>
@@ -84,7 +84,7 @@ button{padding:12px;border:0;border-radius:10px;background:#69d9b4;color:#10271e
 <p id="github-message" role="status" aria-live="polite">Ready to check GitHub.</p>
 <hr><h2>Upload a file</h2>
 <p>You can also select a firmware.bin built for this board.</p>
-<p>The fans keep their current command during upload and reset to 0% after restart.</p>
+<p>The fans keep their current command during upload and restore the saved setting after restart.</p>
 <form id="upload"><input id="firmware" type="file" accept=".bin" required aria-label="Firmware binary">
 <button id="install">Upload and restart</button></form>
 <progress id="progress" max="100" value="0" aria-label="Upload progress"></progress>

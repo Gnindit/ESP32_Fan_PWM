@@ -30,6 +30,8 @@ jobs:
           /tmp/config-test
           g++ -std=c++17 -Wall -Wextra -Werror -DFAN_RELEASE_BUILD -Itest/stubs -Iinclude test/network_config_test.cpp src/network_config.cpp -o /tmp/config-release-test
           /tmp/config-release-test
+          g++ -std=c++17 -Wall -Wextra -Werror -Itest/stubs -Iinclude test/fan_settings_test.cpp src/fan_settings.cpp -o /tmp/fan-settings-test
+          /tmp/fan-settings-test
           python -m unittest discover -s test -p 'test_*.py'
           node test/web_page_test.js
       - name: Build public firmware without local credentials

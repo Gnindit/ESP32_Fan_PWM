@@ -7,6 +7,7 @@
 #include "ota_update.h"
 #include "web_pages.h"
 #include "mqtt_control.h"
+#include "fan_settings.h"
 
 // Preserve the original wiring and PWM frequency. Both outputs share one speed.
 constexpr int pwmPin1 = 27;
@@ -30,7 +31,7 @@ bool mdnsStarted = false;
 unsigned long lastReconnect = 0;
 
 
-void writeDuty(int duty) {
+void writeDuty(int duty, bool persist = true) {
 #if ESP_ARDUINO_VERSION_MAJOR >= 3
   ledcWrite(pwmPin1, duty);
   ledcWrite(pwmPin2, duty);
@@ -40,6 +41,9 @@ void writeDuty(int duty) {
 #endif
   appliedDuty = duty;
   speedPercent = (duty * 100 + maxDuty / 2) / maxDuty;
+  if (persist && !saveFanDuty(duty, maxDuty)) {
+    Serial.println("Fan speed applied but could not be saved for restart.");
+  }
 }
 
 void writeSpeed(int percent) {
@@ -98,7 +102,7 @@ void setup() {
     Serial.println("PWM initialization failed; check the board and GPIO pins.");
     return;
   }
-  writeSpeed(0);
+  writeDuty(loadFanDuty(maxDuty), false);
 
   server.on("/", HTTP_GET, []() {
     server.sendHeader("Cache-Control", "no-store");
