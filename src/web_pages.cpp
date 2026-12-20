@@ -1,4 +1,5 @@
 #include "web_pages.h"
+#include "build_info.h"
 
 const char indexHtml[] PROGMEM = R"HTML(<!doctype html>
 <html lang="en">
@@ -17,6 +18,7 @@ button:disabled{opacity:.5;cursor:wait}#status{min-height:3em;font-size:.9rem}
 </head>
 <body><main>
 <h1>Fan control</h1><p>Set the PWM command for both fans.</p>
+<p>Firmware version: <strong>)HTML" FIRMWARE_VERSION R"HTML(</strong></p>
 <form id="control" method="post" action="/speed">
 <label for="speed">Fan speed</label>
 <output id="value" for="speed">0%</output>
