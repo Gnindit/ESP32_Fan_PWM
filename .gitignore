@@ -1,6 +1,12 @@
 wifi_secrets.h
 .pio/
+platformio.local.ini
 .theia/
 .vscode/
 *.bin
 *.elf
+dist/
+__pycache__/
+
+# Synthetic host-test fixture; the real include/wifi_secrets.h stays ignored.
+!test/stubs/wifi_secrets.h
